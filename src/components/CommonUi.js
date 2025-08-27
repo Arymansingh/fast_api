@@ -1,46 +1,62 @@
 import React from "react";
+import {
+  TextField,
+  Button as MuiButton,
+  Accordion,
+  AccordionSummary,
+  AccordionDetails,
+  Typography,
+} from "@mui/material";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 
-// Input field component
+// Input field
 export const TextInput = ({ label, value, onChange, placeholder }) => (
-  <div style={{ margin: "8px 0" }}>
-    <input
-      placeholder={placeholder || label}
-      value={value}
-      onChange={onChange}
-      style={{ width: "100%", padding: "6px" }}
-    />
-  </div>
+  <TextField
+    fullWidth
+    margin="normal"
+    label={label}
+    value={value}
+    onChange={onChange}
+    placeholder={placeholder || label}
+    variant="outlined"
+    size="small"
+  />
 );
 
-// Textarea component
+// Textarea
 export const TextAreaInput = ({ label, value, onChange, rows = 6 }) => (
-  <div style={{ margin: "8px 0" }}>
-    <textarea
-      placeholder={label}
-      value={value}
-      onChange={onChange}
-      rows={rows}
-      style={{ width: "100%", padding: "6px" }}
-    />
-  </div>
+  <TextField
+    fullWidth
+    margin="normal"
+    label={label}
+    value={value}
+    onChange={onChange}
+    multiline
+    rows={rows}
+    variant="outlined"
+  />
 );
 
-// Button component
-export const Button = ({ children, onClick }) => (
-  <button onClick={onClick} style={{ margin: "8px 0", padding: "6px 12px" }}>
+// Button
+export const Button = ({ children, onClick, color = "primary", variant = "contained" }) => (
+  <MuiButton
+    onClick={onClick}
+    color={color}
+    variant={variant}
+    style={{ marginTop: "10px" }}
+  >
     {children}
-  </button>
+  </MuiButton>
 );
 
-// Accordion component
+// Accordion
 export const AccordionItem = ({ title, children, isOpen, onToggle }) => (
-  <div style={{ border: "1px solid #ccc", margin: "8px 0", borderRadius: "6px" }}>
-    <div
-      onClick={onToggle}
-      style={{ cursor: "pointer", padding: "10px", background: "#f0f0f0" }}
-    >
-      {title}
-    </div>
-    {isOpen && <div style={{ padding: "10px" }}>{children}</div>}
-  </div>
+  <Accordion expanded={isOpen} onChange={onToggle}>
+    <AccordionSummary expandIcon={<ExpandMoreIcon />}>
+      <Typography variant="subtitle1" fontWeight="500">
+        {title}
+      </Typography>
+    </AccordionSummary>
+    <AccordionDetails>{children}</AccordionDetails>
+  </Accordion>
 );

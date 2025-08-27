@@ -3,6 +3,7 @@ import { TextInput, Button, AccordionItem } from "./components/CommonUi";
 import AudienceApi from "./components/AudienceApi";
 import SchemaApi from "./components/SchemaApi";
 import QueryServiceApi from "./components/QueryServiceApi";
+import { Container, Typography, Divider, Box } from "@mui/material";
 
 export default function App() {
   const [config, setConfig] = useState({
@@ -24,11 +25,16 @@ export default function App() {
   };
 
   return (
-    <div style={{ fontFamily: "Arial", margin: "20px" }}>
-      <h2>🎯 Adobe AEP API Tester</h2>
+    <Container maxWidth="md" sx={{ py: 4 }}>
+      <Typography variant="h4" gutterBottom>
+        🎯 Adobe AEP API Tester
+      </Typography>
 
       {/* Global Config */}
-      <h3>Global Config</h3>
+      <Typography variant="h6" gutterBottom>
+        Global Config
+      </Typography>
+
       <TextInput
         label="Access Token"
         value={config.token}
@@ -51,40 +57,44 @@ export default function App() {
       />
       <Button onClick={saveConfig}>💾 Save Config</Button>
 
-      <hr />
+      <Divider sx={{ my: 3 }} />
 
       {/* Accordion for APIs */}
-      <h3>APIs</h3>
+      <Typography variant="h6" gutterBottom>
+        APIs
+      </Typography>
 
-      <AccordionItem
-        title="🎯 Audiences API"
-        isOpen={openAccordion === "audiences"}
-        onToggle={() =>
-          setOpenAccordion(openAccordion === "audiences" ? null : "audiences")
-        }
-      >
-        <AudienceApi config={config} />
-      </AccordionItem>
+      <Box>
+        <AccordionItem
+          title="🎯 Audiences API"
+          isOpen={openAccordion === "audiences"}
+          onToggle={() =>
+            setOpenAccordion(openAccordion === "audiences" ? null : "audiences")
+          }
+        >
+          <AudienceApi config={config} />
+        </AccordionItem>
 
-      <AccordionItem
-        title="📄 Schemas API"
-        isOpen={openAccordion === "schemas"}
-        onToggle={() =>
-          setOpenAccordion(openAccordion === "schemas" ? null : "schemas")
-        }
-      >
-        <SchemaApi config={config} />
-      </AccordionItem>
+        <AccordionItem
+          title="📄 Schemas API"
+          isOpen={openAccordion === "schemas"}
+          onToggle={() =>
+            setOpenAccordion(openAccordion === "schemas" ? null : "schemas")
+          }
+        >
+          <SchemaApi config={config} />
+        </AccordionItem>
 
-      <AccordionItem
-        title="📄 Query Service API"
-        isOpen={openAccordion === "query"}
-        onToggle={() =>
-          setOpenAccordion(openAccordion === "query" ? null : "query")
-        }
-      >
-        <QueryServiceApi config={config} />
-      </AccordionItem>
-    </div>
+        <AccordionItem
+          title="📄 Query Service API"
+          isOpen={openAccordion === "query"}
+          onToggle={() =>
+            setOpenAccordion(openAccordion === "query" ? null : "query")
+          }
+        >
+          <QueryServiceApi config={config} />
+        </AccordionItem>
+      </Box>
+    </Container>
   );
 }
